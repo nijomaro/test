@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Joonnie Morales | Professional Profile</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<div id="loader">
+  <div class="loader-content">
+    <div class="arrow-wrapper">
+      <div class="blue-arrow"></div>
+    </div>
+    <p class="loader-text">ADDLEMAN</p>
+  </div>
+</div>
+
+<div class="profile-container">
+  <div class="glass-card">
+    
+    <div class="top-nav">
+      <button class="icon-btn" onclick="toggleMode()"><i class="bi bi-sun" id="theme-icon"></i></button>
+      <div class="pro-badge">ADDLEMAN</div>
+      <button class="icon-btn" onclick="shareProfile()"><i class="bi bi-share"></i></button>
+    </div>
+
+    <header class="profile-header text-center">
+      <div class="avatar-wrapper">
+        <img src="j.jpg" alt="Joonnie Morales" class="avatar-img">
+      </div>
+      <h1 class="name">Joonnie F. Morales</h1>
+      <p class="subtitle">Web & Game Developer</p>
+    </header>
+
+    <nav class="profile-tabs">
+      <button class="tab-link active" onclick="openTab(event,'contact')">Contact</button>
+      <button class="tab-link" onclick="openTab(event,'details')">Details</button>
+      <button class="tab-link" onclick="openTab(event,'message')">Message</button>
+    </nav>
+
+    <div class="dynamic-content">
+      
+      <div id="contact" class="tab-content active">
+        <div class="contact-grid">
+          <div class="info-card-modern" onclick="copyText('09069224276','Phone')">
+            <div class="icon-circle phone-bg"><i class="bi bi-telephone-fill"></i></div>
+            <div class="info-text">
+              <span class="label">Phone</span>
+              <span class="value">+63 906 922 4276</span>
+            </div>
+            <i class="bi bi-chevron-right arrow-hint"></i>
+          </div>
+
+          <a href="mailto:joonniemorales@gmail.com" class="info-card-modern">
+            <div class="icon-circle mail-bg"><i class="bi bi-envelope-at-fill"></i></div>
+            <div class="info-text">
+              <span class="label">Email</span>
+              <span class="value">joonniemorales@gmail.com</span>
+            </div>
+            <i class="bi bi-chevron-right arrow-hint"></i>
+          </a>
+        </div>
+
+        <div class="social-links-container">
+          <p class="section-tag">SOCIAL CHANNELS</p>
+          <div class="social-flex">
+            <a href="#" class="soc-pill github"><i class="bi bi-github"></i> GitHub</a>
+            <a href="#" class="soc-pill linkedin"><i class="bi bi-linkedin"></i> LinkedIn</a>
+            <a href="#" class="soc-pill facebook"><i class="bi bi-facebook"></i> Facebook</a>
+            <a href="https://wa.me/639069224276" class="soc-pill whatsapp"><i class="bi bi-whatsapp"></i> WhatsApp</a>
+            <a href="viber://chat?number=639069224276" class="soc-pill viber"><i class="bi bi-chat-dots"></i> Viber</a>
+          </div>
+        </div>
+      </div>
+
+      <div id="details" class="tab-content">
+        <div class="skill-section">
+          <div class="skill-block">
+            <div class="skill-info"><span>Web Development</span><strong>87%</strong></div>
+            <div class="progress-track"><div class="progress-fill fill-web"></div></div>
+          </div>
+          <div class="skill-block">
+            <div class="skill-info"><span>Unity Engine</span><strong>76%</strong></div>
+            <div class="progress-track"><div class="progress-fill fill-unity"></div></div>
+          </div>
+        </div>
+
+        <div id="lock-screen" class="vault-container">
+          <div class="vault-header">
+            <i class="bi bi-shield-lock-fill"></i>
+            <span>SECURE VAULT</span>
+          </div>
+          <div class="vault-input-area">
+            <input type="password" id="passcodeInput" maxlength="4" readonly placeholder="••••">
+            <div class="numpad">
+                <button onclick="pressNum('1')">1</button><button onclick="pressNum('2')">2</button><button onclick="pressNum('3')">3</button>
+                <button onclick="pressNum('4')">4</button><button onclick="pressNum('5')">5</button><button onclick="pressNum('6')">6</button>
+                <button onclick="pressNum('7')">7</button><button onclick="pressNum('8')">8</button><button onclick="pressNum('9')">9</button>
+                <button class="btn-clear" onclick="pressNum('C')">C</button><button onclick="pressNum('0')">0</button><button class="btn-go" onclick="unlockID()"><i class="bi bi-arrow-right-short"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <div id="id-content" class="vault-results hidden">
+          <div class="id-item">
+            <span><i class="bi bi-person-vcard me-2"></i>SSS</span>
+            <strong>1234-5678-0000</strong>
+          </div>
+          <div class="id-item">
+            <span><i class="bi bi-house-door me-2"></i>Pag-IBIG</span>
+            <strong>1234-5678-0000</strong>
+          </div>
+          <div class="id-item">
+            <span><i class="bi bi-hash me-2"></i>TIN</span>
+            <strong>987-654-321</strong>
+          </div>
+          <div class="id-item">
+            <span><i class="bi bi-heart-pulse me-2"></i>PhilHealth</span>
+            <strong>1234-5678-0000</strong>
+          </div>
+          
+          <button class="btn-lock-vault" onclick="lockID()">
+            <i class="bi bi-lock-fill me-1"></i> RE-LOCK VAULT
+          </button>
+        </div>
+      </div>
+
+      <div id="message" class="tab-content">
+        <div class="message-container">
+          <p class="section-tag">GET IN TOUCH</p>
+          <form class="pro-form">
+            <div class="input-group-custom">
+              <i class="bi bi-person"></i>
+              <input type="text" placeholder="Full Name" required>
+            </div>
+            <div class="input-group-custom">
+              <i class="bi bi-chat-left-dots"></i>
+              <textarea rows="4" placeholder="Briefly describe your inquiry..." required></textarea>
+            </div>
+            <button type="submit" class="btn-send-modern">
+              <span>Send Message</span>
+              <i class="bi bi-send-fill"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <footer class="profile-footer">
+      <button class="btn-primary-blue" onclick="copyText('Joonnie Morales','Profile')">
+        <i class="bi bi-person-plus"></i> Save to Contacts
+      </button>
+    </footer>
+  </div>
+</div>
+
+<div id="toast">Synchronized</div>
+
+<script src="script.js"></script>
+</body>
+</html>
